@@ -3,24 +3,49 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 const { ModuleFederationPlugin } = require('webpack').container;
 
 module.exports = (_, argv) => ({
-  entry: path.resolve(__dirname, './src/bootstrap.tsx'),
+  entry: path.resolve(__dirname, './src/index.ts'), // was ./src/bootstrap.tsx
   mode: argv.mode || 'development',
   devServer: { port: 3002, historyApiFallback: true },
   output: { publicPath: 'auto' },
-  resolve: { extensions: ['.ts', '.tsx', '.js'], alias: { '@company/ui-kit': path.resolve(__dirname, '../..','packages','ui-kit','src') } },
-  module: { rules: [{ test: /\.tsx?$/, loader: 'ts-loader', exclude: /node_modules/ }] },
-  plugins: [
-    new ModuleFederationPlugin({
-      name: 'mfe_analytics',
-      filename: 'remoteEntry.js',
-      exposes: { './App': './src/bootstrap.tsx' },
-      shared: {
-        react: { singleton:true, requiredVersion:false },
-        'react-dom': { singleton:true, requiredVersion:false },
-        '@company/ui-kit': { singleton:true, requiredVersion:false },
-        zustand: { singleton:true, requiredVersion:false }
+
+  // Single resolve block. Point ui-kit to source to avoid needing dist.
+  resolve: {
+    extensions: ['.tsx', '.ts', '.js'],
+    alias: {
+      '@company/ui-kit': path.resolve(__dirname, '../../packages/ui-kit/src')
+    }
+  },
+
+  module: {
+    rules: [
+      {
+        test: /\.[jt]sx?$/,
+        include: [
+          path.resolve(__dirname, 'src'),
+          // Also compile ui-kit sources
+          path.resolve(__dirname, '../../packages/ui-kit/src')
+        ],
+        use: [
+          {
+            loader: 'ts-loader',
+            options: { transpileOnly: true }
+          }
+        ]
       }
-    }),
-    new HtmlWebpackPlugin({ template: './public/index.html' })
-  ]
+    ]
+  },
+
+  plugins: [
+  new ModuleFederationPlugin({
+    name: 'mfe_analytics',
+    filename: 'remoteEntry.js',
+    exposes: { './App': './src/App' }, // change to App component
+    shared: {
+      react: { singleton: true, requiredVersion: false },
+      'react-dom': { singleton: true, requiredVersion: false },
+      zustand: { singleton: true, requiredVersion: false }
+    }
+  }),
+  new HtmlWebpackPlugin({ template: './public/index.html' })
+]
 });

@@ -7,8 +7,33 @@ module.exports = (_, argv) => ({
   mode: argv.mode || 'development',
   devServer: { port: 3000, historyApiFallback: true },
   output: { publicPath: 'auto' },
-  resolve: { extensions: ['.ts', '.tsx', '.js'], alias: { '@company/ui-kit': path.resolve(__dirname, '../../packages/ui-kit/src') } },
-  module: { rules: [{ test: /\.tsx?$/, loader: 'ts-loader', exclude: /node_modules/ }] },
+
+  // Compile ui-kit from source
+  resolve: {
+    extensions: ['.tsx', '.ts', '.js'],
+    alias: {
+      '@company/ui-kit': path.resolve(__dirname, '../../packages/ui-kit/src')
+    }
+  },
+
+  module: {
+    rules: [
+      {
+        test: /\.[jt]sx?$/,
+        include: [
+          path.resolve(__dirname, 'src'),
+          path.resolve(__dirname, '../../packages/ui-kit/src')
+        ],
+        use: [
+          {
+            loader: 'ts-loader',
+            options: { transpileOnly: true } // avoid cross-project TS6059
+          }
+        ]
+      }
+    ]
+  },
+
   plugins: [
     new ModuleFederationPlugin({
       name: 'shell',
@@ -19,10 +44,9 @@ module.exports = (_, argv) => ({
       shared: {
         react: { singleton: true, requiredVersion: false },
         'react-dom': { singleton: true, requiredVersion: false },
-        '@company/ui-kit': { singleton: true, requiredVersion: false },
         zustand: { singleton: true, requiredVersion: false }
       }
     }),
-    new HtmlWebpackPlugin({ template: path.resolve(__dirname, 'public/index.html') })
+    new HtmlWebpackPlugin({ template: './public/index.html' })
   ]
 });

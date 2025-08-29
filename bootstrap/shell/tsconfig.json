@@ -14,10 +14,16 @@
     "skipLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      //"@company/ui-kit/*": ["../../packages/ui-kit/src/*"],
+      "@company/ui-kit": ["../../packages/ui-kit/src"],
       "@company/ui-kit/*": ["../../packages/ui-kit/src/*"],
-      "mfe_dashboard/*": ["../../apps/mfe_dashboard/src/*"],
-      "mfe_analytics/*": ["../../apps/mfe_analytics/src/*"]
+      //"mfe_dashboard/*": ["../../apps/mfe_dashboard/src/*"],
+      //"mfe_analytics/*": ["../../apps/mfe_analytics/src/*"]
+      "mfe_dashboard": ["./src/_remotes/index.d.ts"],
+      "mfe_dashboard/*": ["./src/_remotes/*"],
+      "mfe_analytics": ["./src/_remotes/index.d.ts"],
+      "mfe_analytics/*": ["./src/_remotes/*"]
     }
   },
-  "include": ["src"]
+  "include": ["src", "../../packages/ui-kit/src"]
 }

@@ -3,13 +3,19 @@
   "compilerOptions": {
     "rootDir": "src",
     "outDir": "dist",
+    // ...existing code...
+    "composite": true,
+    "incremental": true,
     "baseUrl": ".",
+    // "paths": {
+    //   "@company/ui-kit": ["../../packages/ui-kit/dist/types/index.d.ts"],
+    //   "@company/ui-kit/*": [
+    //     "../../packages/ui-kit/dist/*",
+    //     "../../packages/ui-kit/dist/types/*"
+    //  ]
     "paths": {
-      "@company/ui-kit": ["../../packages/ui-kit/dist/types/index.d.ts"],
-      "@company/ui-kit/*": [
-        "../../packages/ui-kit/dist/*",
-        "../../packages/ui-kit/dist/types/*"
-     ]
+      "@company/ui-kit": ["../../packages/ui-kit/src"],
+      "@company/ui-kit/*": ["../../packages/ui-kit/src/*"]
     },
     "types": ["node", "react", "react-dom"],
     "strict": true,
@@ -17,5 +23,8 @@
     "skipLibCheck": true,
     "jsx": "react-jsx"
   },
-  "include": ["src"]
+  "include": [
+    "src",
+    "../../packages/ui-kit/src"
+  ]
 }

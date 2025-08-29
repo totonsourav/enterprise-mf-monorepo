@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "es2020",
+    "module": "esnext",
+    "jsx": "react-jsx",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "skipLibCheck": true
+  },
+  "include": ["packages/*/src", "apps/*/src", "bootstrap/*/src"],
+  "files": [],
+  "references": [
+    { "path": "packages/ui-kit" },
+    { "path": "apps/mfe_dashboard" },
+    { "path": "apps/mfe_analytics" },
+    { "path": "bootstrap/shell" }
+  ]
+}

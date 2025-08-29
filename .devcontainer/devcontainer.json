@@ -1,0 +1,26 @@
+{
+  "name": "enterprise-mf-monorepo",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.shell.linux": "/bin/bash"
+      },
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  },
+
+  "mounts": [
+    // Ensure node_modules and pnpm-store live inside container volume
+    "type=volume,source=pnpm-store,target=/workspaces/.pnpm-store",
+    "type=volume,source=node-modules,target=/workspaces/enterprise-mf-monorepo/node_modules"
+  ],
+
+  "remoteUser": "node",
+
+  "postCreateCommand": "sudo chown -R node:node /workspaces/.pnpm-store /workspaces/enterprise-mf-monorepo/node_modules && pnpm config set store-dir /workspaces/.pnpm-store && pnpm install"
+}

@@ -1,0 +1,21 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "baseUrl": ".",
+    "paths": {
+      "@company/ui-kit": ["../../packages/ui-kit/dist/types/index.d.ts"],
+      "@company/ui-kit/*": [
+        "../../packages/ui-kit/dist/*",
+        "../../packages/ui-kit/dist/types/*"
+     ]
+    },
+    "types": ["node", "react", "react-dom"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "jsx": "react-jsx"
+  },
+  "include": ["src"]
+}

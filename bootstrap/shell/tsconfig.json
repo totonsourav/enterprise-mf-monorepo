@@ -1,0 +1,23 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "target": "es2020",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "module": "esnext",
+    "moduleResolution": "node",
+    "jsx": "react-jsx",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@company/ui-kit/*": ["../../packages/ui-kit/src/*"],
+      "mfe_dashboard/*": ["../../apps/mfe_dashboard/src/*"],
+      "mfe_analytics/*": ["../../apps/mfe_analytics/src/*"]
+    }
+  },
+  "include": ["src"]
+}
